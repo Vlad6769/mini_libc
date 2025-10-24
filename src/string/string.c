@@ -4,7 +4,7 @@
 
 char *strcpy(char *destination, const char *source)
 {
-	/* TODO: Implement strcpy(). */
+	/* TODO: Implement strcpy().. */
 	char *c;
 	for(c = destination; *source != '\0'; source++, c++)
 		*c = *source;
