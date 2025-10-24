@@ -7,5 +7,10 @@
 off_t lseek(int fd, off_t offset, int whence)
 {
 	/* TODO: Implement lseek(). */
-	return -1;
+	int rez = syscall(8, fd, offset,whence);
+	if(rez < 0){
+		errno = -rez;
+		return -1;
+	}
+	return rez;
 }
