@@ -8,9 +8,10 @@
 int close(int fd)
 {
 	/* TODO: Implement close(). */
-	int ret = syscall(3, fd);
+	int ret = syscall(__NR_close, fd);
 	if(ret < 0){
-		errno = -ENOENT;
+		errno = -ret;
+		return -1;
 	}
 	return ret;
 }

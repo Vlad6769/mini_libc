@@ -10,28 +10,48 @@
 void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
-	return NULL;
+	//void * r = NULL;
+
+	void *r = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	return r;
 }
 
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
-	return NULL;
+	//void * r = NULL;
+
+	size_t tot_size = nmemb * size;
+	void * r = mmap(NULL, tot_size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	return r;
 }
 
 void free(void *ptr)
 {
 	/* TODO: Implement free(). */
+	/*if(ptr == NULL) return;
+	void * r = NULL;
+
+	void * real = (char *) ptr - sizeof(size_t);
+	size_t size = *(size_t *) real;
+	munmap(ptr, size);*/
 }
 
 void *realloc(void *ptr, size_t size)
 {
 	/* TODO: Implement realloc(). */
-	return NULL;
+	//void * r = NULL;
+
+	void *r = mmap(ptr, size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	return r;
 }
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
 	/* TODO: Implement reallocarray(). */
-	return NULL;
+	//void * r = NULL;
+
+	size_t total = nmemb * size;
+	void *r = mmap(ptr, total, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	return r;
 }
