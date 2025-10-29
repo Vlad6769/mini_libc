@@ -12,8 +12,11 @@ void *malloc(size_t size)
 	/* TODO: Implement malloc(). */
 	//void * r = NULL;
 
-	void *r = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-	return r;
+	long r = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	if(r < 0){
+		return NULL;
+	}
+	return (void *)r;
 }
 
 void *calloc(size_t nmemb, size_t size)

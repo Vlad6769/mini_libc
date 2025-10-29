@@ -18,22 +18,21 @@ void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 {
 	/* TODO: Implement mremap(). */
-	/*long r = syscall(__NR_mremap, old_address, old_size, new_size, flags);
+	long r = syscall(__NR_mremap, old_address, old_size, new_size, flags);
 	if(r < 0){
 		errno = -r;
 		return MAP_FAILED;
 	}
-	return (void *)r;*/
-	return NULL;
+	return (void *)r;
 }
 
 int munmap(void *addr, size_t length)
 {
 	/* TODO: Implement munmap(). */
-	/*long r = syscall(__NR_munmap, addr, length);
+	long r = syscall(__NR_munmap, addr, length);
 	if(r < 0){
 		errno = -r;
 		return -1;
-	}*/
-	return -1;
+	}
+	return (int)r;
 }
