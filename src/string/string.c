@@ -73,7 +73,8 @@ int strcmp(const char *str1, const char *str2)
 		return 0;
 	else if (*str1 == '\0')
 		return -1;
-	else return 1;
+	else 
+		return 1;
 }
 
 int strncmp(const char *str1, const char *str2, size_t len)
@@ -92,7 +93,8 @@ int strncmp(const char *str1, const char *str2, size_t len)
 	}else{
 		if(*str1 == '\0')
 			return -1;
-		else return 1;
+		else 
+			return 1;
 	}
 }
 
@@ -244,7 +246,8 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 	}else{
 		if(*str1 == '\0')
 			return -1;
-		else return 1;
+		else 
+			return 1;
 	}
 	return -1;
 }
