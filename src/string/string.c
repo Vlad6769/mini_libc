@@ -255,7 +255,7 @@ void *memset(void *source, int value, size_t num)
 	unsigned char *s = (unsigned char *)source;
 
 	while(num){
-		*s++ = (char *) value;
+		*s++ = (unsigned char) value;
 		num--;
 	}
 	return source;

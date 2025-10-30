@@ -16,7 +16,7 @@ unsigned int sleep(unsigned int sec)
     final.tv_nsec = 0;
     int rez = nanosleep(&init, &final);
     init = final;
-    while(rez == -1){
+    while (rez == -1){
         rez = nanosleep(&init, &final);
         init = final;
     }
